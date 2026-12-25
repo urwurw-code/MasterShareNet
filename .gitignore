@@ -1,0 +1,31 @@
+# Локальные окружения и служебные файлы
+.venv/
+.deps/
+.tmp/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Результаты сборки
+build/
+dist/
+*.spec.bak
+
+# Временные данные тестов
+test-data-*/
+test-share-folder/
+test-*.log
+*.tmp
+pytest-of-*/
+
+# Временная распаковка onefile-EXE (создаётся рядом при запуске)
+mastrnet-runtime/
+mastrnet-temp/
+MastrNetData/
+MastrNet-*-source.zip
+
+# Локальные данные приложения
+state.json
+events.log*
+backups/
+exports/

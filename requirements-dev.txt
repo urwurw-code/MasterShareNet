@@ -1,0 +1,5 @@
+# Сборка EXE и тесты
+-r requirements.txt
+PyInstaller>=6.11
+Pillow>=11
+pytest>=8
