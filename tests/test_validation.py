@@ -4,8 +4,8 @@ import os
 
 import pytest
 
-from mastrnet.core.errors import ValidationError
-from mastrnet.security.validation import (
+from msn.core.errors import ValidationError
+from msn.security.validation import (
     ensure_safe_principals_for_access,
     normalize_host,
     validate_drive_letter,

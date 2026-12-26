@@ -3,8 +3,8 @@ from __future__ import annotations
 import ipaddress
 import struct
 
-from mastrnet.core.models import AdapterInfo
-from mastrnet.network.discovery import (
+from msn.core.models import AdapterInfo
+from msn.network.discovery import (
     NetworkDiscovery,
     _format_mac,
     _is_usable_ipv4,

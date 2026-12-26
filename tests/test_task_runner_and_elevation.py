@@ -8,9 +8,9 @@ import time
 import pytest
 from PySide6.QtCore import QCoreApplication, QEventLoop, QTimer
 
-from mastrnet.core.errors import PowerShellError
-from mastrnet.gui.tasks import TaskRunner
-from mastrnet.security.elevation import (
+from msn.core.errors import PowerShellError
+from msn.gui.tasks import TaskRunner
+from msn.security.elevation import (
     ADMIN_ACK_FILE,
     ADMIN_BROKER_HEARTBEAT,
     ADMIN_REQUEST_FILE,

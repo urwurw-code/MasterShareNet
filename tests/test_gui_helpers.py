@@ -4,16 +4,16 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from mastrnet.config.paths import assets_dir
-from mastrnet.gui.readiness import build_readiness
-from mastrnet.gui.theme import build_stylesheet
-from mastrnet.gui.wizards.share import suggest_share_name
+from msn.config.paths import assets_dir
+from msn.gui.readiness import build_readiness
+from msn.gui.theme import build_stylesheet
+from msn.gui.wizards.share import suggest_share_name
 from tests.builders import make_inspection
 
 
 def test_suggest_share_name() -> None:
     assert suggest_share_name(r"C:\Users\Иван\Documents\Общая папка") == "Общая_папка"
-    assert suggest_share_name(r"E:\MastrNet\my-docs.v2") == "my-docs.v2"
+    assert suggest_share_name(r"E:\MSN\my-docs.v2") == "my-docs.v2"
     assert suggest_share_name(r"C:\folder ending in dollar$") == "folder_ending_in_dollar"
     assert suggest_share_name("   ") == "Shared"
     assert len(suggest_share_name("a" * 200)) == 80
@@ -34,7 +34,7 @@ def test_theme_stylesheet_is_complete(theme: str) -> None:
 def test_required_assets_exist_and_svg_is_valid_xml() -> None:
     assets = assets_dir()
     for name in (
-        "logo.svg", "mastrnet.ico", "check_light.svg", "check_dark.svg",
+        "logo.svg", "msn.ico", "check_light.svg", "check_dark.svg",
         "dot_light.svg", "dot_dark.svg", "chevron_down_light.svg", "chevron_down_dark.svg",
     ):
         assert (assets / name).is_file(), name

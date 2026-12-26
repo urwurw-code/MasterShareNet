@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import pytest
 
-import mastrnet.diagnostics.engine as engine_module
-from mastrnet.config.defaults import OWN_FIREWALL_RULES
-from mastrnet.core.models import NetworkHost
-from mastrnet.core.operations import Operations
-from mastrnet.diagnostics.engine import DiagnosticEngine
+import msn.diagnostics.engine as engine_module
+from msn.config.defaults import OWN_FIREWALL_RULES
+from msn.core.models import NetworkHost
+from msn.core.operations import Operations
+from msn.diagnostics.engine import DiagnosticEngine
 from tests.builders import FakeInspector, FakeShareManager, make_inspection, make_share
 
 

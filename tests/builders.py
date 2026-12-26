@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from mastrnet.config.defaults import (
+from msn.config.defaults import (
     DISCOVERY_FIREWALL_GROUP,
     DISCOVERY_SERVICES,
     FILE_SHARING_FIREWALL_GROUP,
@@ -13,7 +13,7 @@ from mastrnet.config.defaults import (
     OWN_FIREWALL_RULES,
     SERVICES,
 )
-from mastrnet.core.models import ShareRecord, SystemInspection
+from msn.core.models import ShareRecord, SystemInspection
 
 
 def make_inspection(

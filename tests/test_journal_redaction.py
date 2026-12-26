@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import json
 
-from mastrnet.journal.event_log import Journal
-from mastrnet.security.redaction import redact_details
+from msn.journal.event_log import Journal
+from msn.security.redaction import redact_details
 
 
 def test_redaction_removes_nested_secrets() -> None:

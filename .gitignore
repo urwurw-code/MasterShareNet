@@ -19,10 +19,10 @@ test-*.log
 pytest-of-*/
 
 # Временная распаковка onefile-EXE (создаётся рядом при запуске)
-mastrnet-runtime/
-mastrnet-temp/
-MastrNetData/
-MastrNet-*-source.zip
+msn-runtime/
+msn-temp/
+MSNData/
+*-source.zip
 
 # Локальные данные приложения
 state.json

@@ -4,9 +4,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from mastrnet.core.errors import ValidationError
-from mastrnet.core.operations import Operations, formatted_date
-from mastrnet.core.state import StateStore, now_iso
+from msn.core.errors import ValidationError
+from msn.core.operations import Operations, formatted_date
+from msn.core.state import StateStore, now_iso
 from tests.builders import FakeInspector, make_inspection
 
 
@@ -25,7 +25,7 @@ def test_computer_setup_preview_lists_safe_changes() -> None:
     text = " ".join(plan.changes)
     assert "Частная сеть" in text
     assert "SMB 2/3" in text
-    assert "MastrNet-SMB-TCP445-In" in text
+    assert "MSN-SMB-TCP445-In" in text
     assert "локальной подсети" in text
     assert any("SMBv1" in item for item in plan.warnings)
     assert any("подтверждения" in plan.backup_note or "резервная" in plan.backup_note.casefold() for _ in [0])

@@ -1,7 +1,7 @@
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(1, 0, 0, 0),
-    prodvers=(1, 0, 0, 0),
+    filevers=(1, 1, 0, 0),
+    prodvers=(1, 1, 0, 0),
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -14,14 +14,14 @@ VSVersionInfo(
       StringTable(
         u'041904B0',
         [
-          StringStruct(u'CompanyName', u'MastrNet'),
-          StringStruct(u'FileDescription', u'Мастер сети — настройка локальной сети Windows'),
-          StringStruct(u'FileVersion', u'1.0.0.0'),
-          StringStruct(u'InternalName', u'MastrNet'),
-          StringStruct(u'LegalCopyright', u'© 2026 MastrNet'),
-          StringStruct(u'OriginalFilename', u'MastrNet.exe'),
-          StringStruct(u'ProductName', u'Мастер сети'),
-          StringStruct(u'ProductVersion', u'1.0.0')
+          StringStruct(u'CompanyName', u'MasterShareNet'),
+          StringStruct(u'FileDescription', u'MSN — MasterShareNet: безопасная настройка локальной сети Windows'),
+          StringStruct(u'FileVersion', u'1.1.0.0'),
+          StringStruct(u'InternalName', u'MSN'),
+          StringStruct(u'LegalCopyright', u'© 2026 MasterShareNet'),
+          StringStruct(u'OriginalFilename', u'MSN.exe'),
+          StringStruct(u'ProductName', u'MSN — MasterShareNet'),
+          StringStruct(u'ProductVersion', u'1.1.0')
         ]
       )
     ]),

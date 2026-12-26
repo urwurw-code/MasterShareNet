@@ -1,4 +1,4 @@
-# Starts the high-integrity admin helper. Called by the MastrNetAdminBroker
+# Starts the high-integrity admin helper. Called by the MSNAdminBroker
 # scheduled task at logon (and can be started manually from an elevated shell).
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot

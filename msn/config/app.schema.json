@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MSN configuration backup",
+  "type": "object",
+  "required": ["schema", "captured_at", "computer", "adapters", "services", "smb", "firewall", "managed_shares"],
+  "properties": {
+    "schema": {"const": "msn.backup.v1"},
+    "captured_at": {"type": "string"},
+    "computer": {"type": "string"},
+    "adapters": {"type": "array"},
+    "services": {"type": "object"},
+    "smb": {"type": "object"},
+    "firewall": {"type": "object"},
+    "shares": {"type": "array"},
+    "managed_shares": {"type": "array"}
+  }
+}

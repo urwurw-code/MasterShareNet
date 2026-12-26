@@ -5,12 +5,12 @@ import json
 
 import pytest
 
-from mastrnet.backup.manager import BackupManager
-from mastrnet.config.defaults import BACKUP_SCHEMA
-from mastrnet.config.paths import AppPaths
-from mastrnet.core.errors import BackupError
-from mastrnet.core.models import ShareRecord
-from mastrnet.core.state import StateStore
+from msn.backup.manager import BackupManager
+from msn.config.defaults import BACKUP_SCHEMA
+from msn.config.paths import AppPaths
+from msn.core.errors import BackupError
+from msn.core.models import ShareRecord
+from msn.core.state import StateStore
 from tests.builders import FakeInspector, make_inspection, make_share
 
 
@@ -107,6 +107,20 @@ def test_validate_backup_rejects_wrong_schema_and_missing_sections() -> None:
         BackupManager.validate_backup(broken)
 
 
+def test_validate_backup_accepts_pre_rename_schema() -> None:
+    """Копия, созданная до переименования MastrNet → MSN, остаётся читаемой."""
+    legacy = {
+        "schema": "mastrnet.backup.v1",
+        "created_at": "2025-12-25T00:00:00+00:00",
+        "adapters": [],
+        "services": {},
+        "firewall": {},
+        "managed_shares": [],
+    }
+    validated = BackupManager.validate_backup(legacy)
+    assert validated["schema"] == BACKUP_SCHEMA
+
+
 def test_validate_backup_drops_unknown_fields_and_untrusted_ntfs_managed() -> None:
     raw = {
         "schema": BACKUP_SCHEMA,
@@ -128,7 +142,7 @@ def test_validate_backup_drops_unknown_fields_and_untrusted_ntfs_managed() -> No
         "firewall": {
             "group_rules": [{"name": "NETDIS-X", "enabled": True}, {"name": "", "enabled": True}],
             "own_rules": [
-                {"name": "MastrNet-SMB-TCP445-In", "enabled": True},
+                {"name": "MSN-SMB-TCP445-In", "enabled": True},
                 {"name": "Hack-Arbitrary", "enabled": True},
             ],
         },
@@ -147,7 +161,7 @@ def test_validate_backup_drops_unknown_fields_and_untrusted_ntfs_managed() -> No
     assert "password" not in validated
     assert "services" in validated and "UnknownService" not in validated["services"]
     assert validated["services"]["fdPHost"] == {"status": "Stopped", "start_type": "Manual"}
-    assert validated["firewall"]["own_rules"] == [{"name": "MastrNet-SMB-TCP445-In", "enabled": True}]
+    assert validated["firewall"]["own_rules"] == [{"name": "MSN-SMB-TCP445-In", "enabled": True}]
     assert validated["managed_shares"][0]["ntfs_managed"] == []
     assert validated["managed_shares"][0]["access"] == "read"
     assert "unknown" not in validated["managed_shares"][0]

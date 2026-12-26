@@ -1,4 +1,4 @@
-"""Запуск программы «Мастер сети» (Windows Network Master)."""
+"""Запуск программы MSN (MasterShareNet)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 def _bootstrap() -> None:
-    # При запуске «python main.py» из произвольного каталога пакет mastrnet
+    # При запуске «python main.py» из произвольного каталога пакет msn
     # должен быть доступен. В собранном EXE PyInstaller решает это сам.
     root = Path(__file__).resolve().parent
     if str(root) not in sys.path:
@@ -22,7 +22,7 @@ def _bootstrap() -> None:
 if __name__ == "__main__":
     _bootstrap()
     try:
-        from mastrnet.gui.app import run
+        from msn.gui.app import run
     except ModuleNotFoundError as exc:
         sys.stderr.write(
             "Не найдены зависимости: "

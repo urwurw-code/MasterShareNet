@@ -1,4 +1,4 @@
-"""Создаёт mastrnet/assets/mastrnet.ico из SVG-логотипа.
+"""Создаёт msn/assets/msn.ico из SVG-логотипа.
 
 Запуск:  python tools/make_icon.py
 Требования: PySide6 (рендеринг SVG) и Pillow (упаковка ICO).
@@ -24,7 +24,7 @@ def main() -> int:
         print("Для генерации иконки нужны PySide6 и Pillow:", exc)
         return 1
     app = QGuiApplication.instance() or QGuiApplication([])
-    svg = (ROOT / "mastrnet" / "assets" / "logo.svg").read_bytes()
+    svg = (ROOT / "msn" / "assets" / "logo.svg").read_bytes()
     renderer = QSvgRenderer(QByteArray(svg))
     if not renderer.isValid():
         print("Не удалось прочитать logo.svg")
@@ -38,12 +38,12 @@ def main() -> int:
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
         renderer.render(painter, QRectF(0, 0, size, size))
         painter.end()
-        tmp = ROOT / "mastrnet" / "assets" / f".icon-{size}.png"
+        tmp = ROOT / "msn" / "assets" / f".icon-{size}.png"
         image.save(str(tmp), "PNG")
         images.append(Image.open(tmp).convert("RGBA"))
         images[-1].load()
         tmp.unlink()
-    out = ROOT / "mastrnet" / "assets" / "mastrnet.ico"
+    out = ROOT / "msn" / "assets" / "msn.ico"
     # Pillow сам выбирает размеры из переданных изображений.
     images[-1].save(out, format="ICO", sizes=[(s, s) for s in sizes])
     print(f"Иконка сохранена: {out}")

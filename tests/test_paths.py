@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from mastrnet.config import paths
+from msn.config import paths
 
 
 def test_writable_data_dir_choice_skips_unwritable_candidates(tmp_path) -> None:
@@ -19,7 +19,7 @@ def test_data_dir_candidates_include_override_and_fallbacks(monkeypatch, tmp_pat
     override = tmp_path / "custom"
     local = tmp_path / "local"
     roaming = tmp_path / "roaming"
-    monkeypatch.setenv("MASTERNET_DATA_DIR", str(override))
+    monkeypatch.setenv("MSN_DATA_DIR", str(override))
     monkeypatch.setenv("LOCALAPPDATA", str(local))
     monkeypatch.setenv("APPDATA", str(roaming))
     candidates = paths._data_dir_candidates()

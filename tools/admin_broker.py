@@ -18,7 +18,7 @@ from ctypes import wintypes
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "dist" / "MastrNetData"
+DATA_DIR = ROOT / "dist" / "MSNData"
 HEARTBEAT = DATA_DIR / "admin_broker.json"
 REQUEST = DATA_DIR / "admin_request.json"
 ACK = DATA_DIR / "admin_ack.json"
@@ -86,7 +86,7 @@ def _launch_gui() -> tuple[int | None, bool]:
     if not pythonw.is_file():
         pythonw = python
     env = os.environ.copy()
-    env["MASTERNET_DATA_DIR"] = str(DATA_DIR)
+    env["MSN_DATA_DIR"] = str(DATA_DIR)
     env["PYTHONPATH"] = str(ROOT)
     proc = subprocess.Popen(
         [str(pythonw), str(ROOT / "main.py")],
@@ -120,7 +120,7 @@ def main() -> int:
     lock = _acquire_lock()
     if lock is None:
         return 0
-    from mastrnet.security.elevation import is_admin
+    from msn.security.elevation import is_admin
 
     if not is_admin():
         # Не запускаемся без реальных прав; heartbeat не создаём.

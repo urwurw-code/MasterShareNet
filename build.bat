@@ -4,7 +4,7 @@ chcp 65001 >nul
 cd /d "%~dp0"
 
 echo ============================================================
-echo  Windows Network Master - build of a standalone EXE
+echo  MasterShareNet - build of a standalone EXE
 echo ============================================================
 
 set "PY_CMD="
@@ -54,23 +54,23 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [5/5] Building dist\MastrNet.exe with PyInstaller ...
-python -m PyInstaller --noconfirm --clean MastrNet.spec
+echo [5/5] Building dist\MSN.exe with PyInstaller ...
+python -m PyInstaller --noconfirm --clean MSN.spec
 if errorlevel 1 (
     echo [ERROR] PyInstaller failed.
     exit /b 1
 )
 
-if not exist "dist\MastrNet.exe" (
-    echo [ERROR] dist\MastrNet.exe was not found after the build.
+if not exist "dist\MSN.exe" (
+    echo [ERROR] dist\MSN.exe was not found after the build.
     exit /b 1
 )
-copy /Y "tools\run_mastrnet.bat" "dist\run_mastrnet.bat" >nul
+copy /Y "tools\run_msn.bat" "dist\run_msn.bat" >nul
 
 echo.
 echo ============================================================
-echo  Build completed: dist\MastrNet.exe
-echo  Portable launcher: dist\run_mastrnet.bat
+echo  Build completed: dist\MSN.exe
+echo  Portable launcher: dist\run_msn.bat
 echo  Python is not required on target computers.
 echo ============================================================
 endlocal

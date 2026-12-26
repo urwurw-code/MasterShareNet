@@ -14,7 +14,7 @@ $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -Ru
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries `
     -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew
-Register-ScheduledTask -TaskName 'MastrNetAdminBroker' -Action $action `
+Register-ScheduledTask -TaskName 'MSNAdminBroker' -Action $action `
     -Principal $principal -Trigger $trigger -Settings $settings -Force | Out-Null
-Start-ScheduledTask -TaskName 'MastrNetAdminBroker'
-Write-Host 'Scheduled task MastrNetAdminBroker registered and started.'
+Start-ScheduledTask -TaskName 'MSNAdminBroker'
+Write-Host 'Scheduled task MSNAdminBroker registered and started.'

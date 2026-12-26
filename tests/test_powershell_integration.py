@@ -6,8 +6,8 @@ import os
 
 import pytest
 
-from mastrnet.core.models import SystemInspection
-from mastrnet.core.powershell import PowerShellRunner
+from msn.core.models import SystemInspection
+from msn.core.powershell import PowerShellRunner
 
 pytestmark = pytest.mark.skipif(os.name != "nt", reason="Windows PowerShell доступен только в Windows")
 

@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import pytest
 
-from mastrnet.core.errors import ValidationError
-from mastrnet.core.state import StateStore
-from mastrnet.security.credentials import credential_target
-from mastrnet.smb.connections import ConnectionManager
+from msn.core.errors import ValidationError
+from msn.core.state import StateStore
+from msn.security.credentials import credential_target
+from msn.smb.connections import ConnectionManager
 
 
 class DummyCredentials:
